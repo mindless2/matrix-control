@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Matrix Control</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+<div class="min-h-screen w-full max-w-md mx-auto bg-dark-surface cybertron-grid-bg px-page-margin pb-gutter-xl flex flex-col gap-gutter-md" style="padding-top:calc(env(safe-area-inset-top,0px) + 12px)">
+
+<div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant">
+  <div class="flex items-center gap-gutter-xs min-w-0"><span id="link-dot" class="w-2 h-2 rounded-full bg-dark-outline shrink-0" aria-hidden="true"></span><span id="strip-name" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums truncate">AUTOBOT // NO LINK</span></div>
+  <div class="flex items-center gap-gutter-xs shrink-0"><span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">wifi</span><span id="link-badge" class="font-mono text-mono-md text-dark-primary tabular-nums">OFFLINE</span></div>
+</div>
+
+<div id="view-main" class="flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm w-full">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-11 h-11 rounded-md overflow-hidden border border-autobot-red bg-dark-surface-container-lowest shrink-0"><img src="emblem.png" alt="Autobot insignia" class="w-full h-full object-cover"></div>
+        <div class="flex flex-col items-start min-w-0">
+          <h1 class="font-display text-headline-md text-dark-on-surface uppercase tracking-widest">MATRIX CONTROL</h1>
+          <p class="font-mono text-mono-md text-dark-on-surface-variant uppercase tracking-wider">CYBERTRON ILLUMINATION CONSOLE</p>
+        </div>
+      </div>
+      <button type="button" onclick="go('settings')" aria-label="Open Comms Settings" class="inline-flex items-center justify-center w-11 h-11 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span></button>
+    </div>
+    <div class="flex items-center gap-gutter-xs w-full"><div class="h-0.5 w-10 bg-autobot-red"></div><div class="h-px flex-1 bg-dark-outline-variant"></div><div class="h-0.5 w-6 bg-dark-primary"></div></div>
+  </header>
+
+  <main class="flex flex-col gap-gutter-md">
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md items-center">
+      <div class="flex items-center justify-between w-full">
+        <div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">radar</span><span class="font-headline text-label-sm text-dark-on-surface-variant uppercase tracking-widest">MATRIX CORE</span></div>
+        <span id="core-mode-tag" class="font-mono text-mono-md text-dark-primary tabular-nums">NO LINK</span>
+      </div>
+      <div class="relative w-52 h-52 flex items-center justify-center">
+        <span aria-hidden="true" class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-autobot-red"></span>
+        <span aria-hidden="true" class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-dark-primary"></span>
+        <span aria-hidden="true" class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-dark-primary"></span>
+        <span aria-hidden="true" class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-autobot-red"></span>
+        <svg aria-hidden="true" viewBox="0 0 200 200" class="animate-hud-orbit absolute inset-1 w-full h-full pointer-events-none"><circle cx="100" cy="100" r="92" fill="none" stroke="#3C494C" stroke-width="1" stroke-dasharray="6 6"></circle><circle cx="100" cy="100" r="84" fill="none" stroke="#8AEBFF" stroke-width="1" stroke-dasharray="2 14" opacity="0.6"></circle></svg>
+        <div id="core-fx-ring" aria-hidden="true" class="fx-anim-pulse absolute inset-4 rounded-full border-2" style="border-color:var(--spark,#8AEBFF)"></div>
+        <button id="power-core-btn" type="button" aria-pressed="false" aria-label="Toggle Matrix lamp power" class="group relative w-40 h-40 rounded-full p-gutter-xs bg-dark-surface-container-lowest border-2 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary" style="border-color:var(--spark,#8AEBFF)"><img id="core-img" src="core.png" alt="Matrix of Leadership glowing core" class="w-full h-full object-cover rounded-full" onerror="var s=document.createElement('span');s.className='core-crystal block w-full h-full rounded-full';this.replaceWith(s)"></button>
+      </div>
+      <footer class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-sm px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <button id="power-toggle-pill" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-primary text-dark-primary hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">power_settings_new</span><span id="power-status-text" class="font-headline text-label-sm uppercase tracking-wider">STANDBY</span></button>
+        <div class="flex items-center gap-gutter-sm min-w-0"><span id="core-fx-badge" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums truncate">FX: --</span><span id="power-watt-badge" class="font-mono text-mono-md text-dark-primary tabular-nums shrink-0">0% PWR</span></div>
+      </footer>
+    </article>
+
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between"><div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-autobot-red" aria-hidden="true">flare</span><h2 class="font-headline text-label-lg text-dark-on-surface-variant uppercase">SPARK SPECTRUM</h2></div><span class="font-mono text-mono-md text-dark-on-surface-variant uppercase">4 CELLS</span></header>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" data-spark="red" class="spark-btn cybertron-chip flex items-center justify-start gap-gutter-sm px-gutter-md py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="w-2.5 h-6 rounded-sm bg-autobot-red shrink-0" aria-hidden="true"></span><span class="font-headline text-label-sm">AUTOBOT RED</span></button>
+        <button type="button" data-spark="blue" class="spark-btn cybertron-chip flex items-center justify-start gap-gutter-sm px-gutter-md py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="w-2.5 h-6 rounded-sm bg-autobot-blue shrink-0" aria-hidden="true"></span><span class="font-headline text-label-sm">AUTOBOT BLUE</span></button>
+        <button type="button" data-spark="matrix" class="spark-btn cybertron-chip flex items-center justify-start gap-gutter-sm px-gutter-md py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="w-2.5 h-6 rounded-sm bg-matrix-glow shrink-0" aria-hidden="true"></span><span class="font-headline text-label-sm">MATRIX GLOW</span></button>
+        <button type="button" data-spark="energon" class="spark-btn cybertron-chip flex items-center justify-start gap-gutter-sm px-gutter-md py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="w-2.5 h-6 rounded-sm bg-energon-magenta shrink-0" aria-hidden="true"></span><span class="font-headline text-label-sm">ENERGON</span></button>
+      </div>
+      <label class="flex items-center justify-between gap-gutter-sm pt-gutter-xs"><span class="font-headline text-label-lg text-dark-on-surface-variant uppercase">CUSTOM SPARK</span><input id="custom-color" type="color" value="#67e8f9" class="w-14 h-10 p-0 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-sm cursor-pointer"></label>
+      <label class="w-full flex flex-col gap-gutter-sm pt-gutter-xs"><div class="flex items-center justify-between"><span class="font-headline text-label-lg text-dark-on-surface-variant uppercase">ENERGY OUTPUT</span><span id="energy-output-value" class="font-mono text-mono-md text-dark-primary tabular-nums">0%</span></div><input id="energy-slider" type="range" min="0" max="100" value="0" step="1" class="cyber-slider w-full cursor-pointer"></label>
+    </article>
+
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between"><div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">auto_awesome</span><h2 class="font-headline text-label-lg text-dark-on-surface-variant uppercase">OPERATIONAL MODES</h2></div><span id="fx-active-label" class="font-mono text-mono-md text-dark-primary tabular-nums">--</span></header>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" data-fx="solid" class="fx-btn cybertron-chip inline-flex items-center justify-start gap-gutter-xs px-gutter-sm py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">brightness_high</span><span class="font-headline text-label-sm">SOLID CORE</span></button>
+        <button type="button" data-fx="pulse" class="fx-btn cybertron-chip inline-flex items-center justify-start gap-gutter-xs px-gutter-sm py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">graphic_eq</span><span class="font-headline text-label-sm">MATRIX PULSE</span></button>
+        <button type="button" data-fx="surge" class="fx-btn cybertron-chip inline-flex items-center justify-start gap-gutter-xs px-gutter-sm py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">bolt</span><span class="font-headline text-label-sm">ENERGON SURGE</span></button>
+        <button type="button" data-fx="scan" class="fx-btn cybertron-chip inline-flex items-center justify-start gap-gutter-xs px-gutter-sm py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">sensors</span><span class="font-headline text-label-sm">CYBER SCAN</span></button>
+        <button type="button" data-fx="breathe" class="fx-btn cybertron-chip inline-flex items-center justify-start gap-gutter-xs px-gutter-sm py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">blur_on</span><span class="font-headline text-label-sm">SPARK BREATHE</span></button>
+        <button type="button" data-fx="cycle" class="fx-btn cybertron-chip inline-flex items-center justify-start gap-gutter-xs px-gutter-sm py-gutter-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">cyclone</span><span class="font-headline text-label-sm">ALLSPARK CYCLE</span></button>
+      </div>
+      <div class="flex flex-col gap-gutter-md pt-gutter-xs border-t border-dark-outline-variant">
+        <label class="w-full flex flex-col gap-gutter-sm pt-gutter-xs"><div class="flex items-center justify-between"><span class="font-headline text-label-lg text-dark-on-surface-variant uppercase">ANIMATION SPEED</span><span id="fx-speed-value" class="font-mono text-mono-md text-dark-primary tabular-nums">50%</span></div><input id="fx-speed-slider" type="range" min="5" max="100" value="50" step="1" class="cyber-slider w-full cursor-pointer"></label>
+        <label class="w-full flex flex-col gap-gutter-sm pt-gutter-xs"><div class="flex items-center justify-between"><span class="font-headline text-label-lg text-dark-on-surface-variant uppercase">EFFECT INTENSITY</span><span id="fx-intensity-value" class="font-mono text-mono-md text-dark-primary tabular-nums">50%</span></div><input id="fx-intensity-slider" type="range" min="0" max="100" value="50" step="1" class="cyber-slider w-full cursor-pointer"></label>
+      </div>
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">ALL PROTOCOLS</span><select id="fx-select" class="cyber-select font-body text-body-md w-full"></select></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">PALETTE</span><select id="pal-select" class="cyber-select font-body text-body-md w-full"></select></label>
+      </div>
+    </article>
+
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between"><div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-matrix-gold" aria-hidden="true">bookmarks</span><h2 class="font-headline text-label-lg text-dark-on-surface-variant uppercase">SAVED CONFIGS</h2></div><span id="preset-count" class="font-mono text-mono-md text-dark-primary tabular-nums">0</span></header>
+      <div id="presets" class="grid grid-cols-2 gap-gutter-sm"></div>
+    </article>
+  </main>
+</div>
+
+<div id="view-settings" class="hidden flex flex-col gap-gutter-md">
+  <header class="flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm w-full">
+      <button type="button" onclick="go('main')" aria-label="Back to Matrix Control" class="inline-flex items-center justify-center w-11 h-11 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></button>
+      <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+        <div class="w-11 h-11 rounded-md overflow-hidden border border-autobot-red bg-dark-surface-container-lowest shrink-0"><img src="emblem.png" alt="Autobot insignia" class="w-full h-full object-cover"></div>
+        <div class="flex flex-col items-start min-w-0"><h1 class="font-display text-headline-md text-dark-on-surface uppercase tracking-widest">COMMS SETTINGS</h1><p class="font-mono text-mono-md text-dark-on-surface-variant uppercase tracking-wider">WLED NODE &amp; DIAGNOSTICS</p></div>
+      </div>
+    </div>
+    <div class="flex items-center gap-gutter-xs w-full"><div class="h-0.5 w-10 bg-autobot-red"></div><div class="h-px flex-1 bg-dark-outline-variant"></div><div class="h-0.5 w-6 bg-dark-primary"></div></div>
+  </header>
+
+  <main class="flex flex-col gap-gutter-md">
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between"><div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">router</span><h2 class="font-headline text-label-lg text-dark-on-surface-variant uppercase">COMMS LINK</h2></div><span id="link-proto" class="font-mono text-mono-md text-dark-primary tabular-nums">HTTP API</span></header>
+      <div class="flex items-center gap-gutter-sm">
+        <input id="wled-ip-input" type="text" inputmode="decimal" placeholder="192.168.1.50" aria-label="WLED IP Address" class="flex-1 min-w-0 w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface placeholder-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none tabular-nums">
+        <button id="link-btn" type="button" class="cybertron-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-dark-surface-container-high border border-dark-primary text-dark-primary hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change uppercase shrink-0"><span id="link-btn-label" class="font-headline text-label-lg">LINK</span></button>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <input id="scan-prefix" type="text" inputmode="decimal" placeholder="Subnet, e.g. 192.168.1" aria-label="Subnet to scan" class="flex-1 min-w-0 w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface placeholder-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none tabular-nums">
+        <button id="scan-btn" type="button" class="cybertron-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change uppercase shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">radar</span><span class="font-headline text-label-lg">SCAN</span></button>
+      </div>
+      <div id="link-msg" class="font-mono text-mono-md text-dark-on-surface-variant"></div>
+      <div id="device-list" class="flex flex-col gap-gutter-sm"></div>
+    </article>
+
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+      <header class="flex items-center justify-between"><div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">monitoring</span><h2 class="font-headline text-label-lg text-dark-on-surface-variant uppercase">NODE TELEMETRY</h2></div><span id="telemetry-status" class="font-mono text-mono-md text-dark-primary tabular-nums">OFFLINE</span></header>
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <div class="bg-dark-surface-container-lowest rounded-sm p-gutter-sm border border-dark-outline-variant flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">FIRMWARE</span><span id="tel-ver" class="font-mono text-mono-md text-dark-on-surface tabular-nums">--</span></div><div class="bg-dark-surface-container-lowest rounded-sm p-gutter-sm border border-dark-outline-variant flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">SIGNAL RSSI</span><span id="tel-rssi" class="font-mono text-mono-md text-dark-on-surface tabular-nums">--</span></div><div class="bg-dark-surface-container-lowest rounded-sm p-gutter-sm border border-dark-outline-variant flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">LED COUNT</span><span id="tel-leds" class="font-mono text-mono-md text-dark-on-surface tabular-nums">--</span></div><div class="bg-dark-surface-container-lowest rounded-sm p-gutter-sm border border-dark-outline-variant flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-dark-on-surface-variant uppercase">UPTIME</span><span id="tel-up" class="font-mono text-mono-md text-dark-on-surface tabular-nums">--</span></div>
+      </div>
+    </article>
+
+    <article class="cybertron-panel bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between"><div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-dark-error" aria-hidden="true">warning</span><h2 class="font-headline text-label-lg text-dark-on-surface-variant uppercase">SYSTEM MAINTENANCE</h2></div><span id="system-action-status" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">READY</span></header>
+      <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Reboot restarts the ESP controller without losing presets. Factory reset erases ALL WLED settings on the lamp: Wi-Fi credentials, LED and audio hardware config, and presets.</p>
+      <div id="confirm-bar" class="hidden bg-dark-surface-container-lowest border border-dark-error rounded-sm p-gutter-sm flex flex-col gap-gutter-sm">
+        <span id="confirm-prompt" class="font-mono text-mono-md text-dark-error uppercase">CONFIRM ACTION?</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="confirm-cancel-btn" type="button" class="px-gutter-sm py-gutter-sm rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-headline text-label-sm uppercase">CANCEL</button>
+          <button id="confirm-execute-btn" type="button" class="px-gutter-sm py-gutter-sm rounded-sm bg-dark-error-container border border-dark-error text-dark-on-error-container font-headline text-label-sm uppercase">EXECUTE</button>
+        </div>
+      </div>
+      <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="reboot-btn" type="button" class="cybertron-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md bg-dark-surface-container-high border border-dark-primary text-dark-primary hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span><span class="font-headline text-label-lg">REBOOT</span></button>
+        <button id="reset-btn" type="button" class="cybertron-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md bg-dark-error-container border border-dark-error text-dark-on-error-container hover:opacity-90 transition-opacity duration-state-change ease-state-change uppercase"><span class="material-symbols-outlined text-title-md" aria-hidden="true">factory</span><span class="font-headline text-label-lg">RESET</span></button>
+      </footer>
+    </article>
+  </main>
+</div>
+
+<div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 bottom-6 z-50 px-gutter-lg py-gutter-sm bg-dark-surface-container-highest border border-dark-primary rounded-sm font-mono text-mono-md text-dark-on-surface max-w-[90%]"></div>
+</div>
+<script src="app.js"></script>
+</body></html>

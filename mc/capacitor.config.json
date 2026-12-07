@@ -1,0 +1,7 @@
+{
+  "appId": "com.example.matrixcontrol",
+  "appName": "Matrix Control",
+  "webDir": "www",
+  "backgroundColor": "#0E131E",
+  "server": { "androidScheme": "http", "cleartext": true }
+}

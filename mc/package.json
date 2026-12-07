@@ -1,0 +1,19 @@
+{
+  "name": "matrix-control",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "build:web": "node build-web.js" },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@fontsource/chivo-mono": "^5.1.0",
+    "@fontsource/commissioner": "^5.1.0",
+    "@fontsource/hubot-sans": "^5.1.0",
+    "@tailwindcss/forms": "^0.5.9",
+    "material-symbols": "^0.28.0",
+    "tailwindcss": "^3.4.17"
+  }
+}
